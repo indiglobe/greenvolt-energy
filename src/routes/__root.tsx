@@ -26,7 +26,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "Shaid Enterprise",
+        title: "Green Volt Energy — Solar Solutions for a Brighter Future",
       },
       {
         name: "og:image",
