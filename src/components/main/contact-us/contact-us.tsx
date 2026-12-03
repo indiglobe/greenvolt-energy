@@ -1,9 +1,10 @@
 import { PLATFORM_EMAIL, PLATFORM_PHONE_NO } from "@/data/const";
+import { CONTACT_DETAILS, SOLAR_SOLUTIONS } from "@/data/web-data";
 import { cn } from "@/lib/utils/cn";
+import { Image } from "@unpic/react";
 import {
   ArrowUpRight,
   CheckCircle2,
-  Clock,
   Mail,
   MapPin,
   MessageCircle,
@@ -21,27 +22,6 @@ export function ContactUs() {
     </>
   );
 }
-
-const CONTACT_DETAILS = [
-  {
-    icon: Phone,
-    label: "Call Us",
-    value: `+91${PLATFORM_PHONE_NO}`,
-    description: "Speak with our team",
-  },
-  {
-    icon: Mail,
-    label: "Email Us",
-    value: `${PLATFORM_EMAIL}`,
-    description: "Send us your enquiry",
-  },
-  {
-    icon: Clock,
-    label: "Business Enquiries",
-    value: "We're Here to Help",
-    description: "Discuss your solar requirements",
-  },
-];
 
 export function ContactHeroSection() {
   return (
@@ -89,8 +69,9 @@ export function ContactHeroSection() {
           {/* Right: Contact Image */}
           <div className="relative">
             <div className="bg-muted relative aspect-5/4 overflow-hidden">
-              <img
-                src="/images/contact/contact-hero.jpg"
+              <Image
+                layout="fullWidth"
+                src="/images/panel-installation.jpg"
                 alt="Solar panels generating clean renewable energy"
                 fetchPriority="high"
                 className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
@@ -158,14 +139,6 @@ export function ContactHeroSection() {
 }
 
 const WHATSAPP_NUMBER = PLATFORM_PHONE_NO;
-
-const SOLAR_SOLUTIONS = [
-  "Residential Rooftop Solar",
-  "Corporate & Industrial Rooftop Solar",
-  "Solar Water Pump",
-  "Solar For Rural Energy Access",
-  "Not Sure - Need Guidance",
-];
 
 const INITIAL_FORM = {
   name: "",
@@ -566,8 +539,8 @@ Sent through the Green Volt Energy website.
                       <option value="">Choose a solar solution</option>
 
                       {SOLAR_SOLUTIONS.map((solution) => (
-                        <option key={solution} value={solution}>
-                          {solution}
+                        <option key={solution.title} value={solution.title}>
+                          {solution.title}
                         </option>
                       ))}
                     </select>

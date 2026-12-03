@@ -1,9 +1,11 @@
 import {
   BadgeCheck,
+  BriefcaseBusiness,
   Building2,
   CheckCircle2,
   ClipboardCheck,
   ClipboardList,
+  Clock,
   Coins,
   Droplets,
   FileCheck,
@@ -12,6 +14,9 @@ import {
   House,
   Leaf,
   Lightbulb,
+  Mail,
+  MapPin,
+  Phone,
   Search,
   Settings,
   ShieldCheck,
@@ -22,6 +27,7 @@ import {
   Zap,
 } from "lucide-react";
 import type { LucideProps } from "lucide-react";
+import { PLATFORM_EMAIL, PLATFORM_PHONE_NO } from "./const";
 
 const SOLAR_SOLUTIONS = [
   {
@@ -37,7 +43,7 @@ const SOLAR_SOLUTIONS = [
       "Clean Electricity Generation",
     ],
     icon: House,
-    image: "/images/solutions/residential-solar.jpg",
+    image: "/images/projects/proj-01.jpg",
   },
   {
     id: "02",
@@ -52,7 +58,7 @@ const SOLAR_SOLUTIONS = [
       "Business Energy Requirements",
     ],
     icon: Building2,
-    image: "/images/solutions/industrial-solar.jpg",
+    image: "/images/projects/proj-02.jpg",
   },
   {
     id: "03",
@@ -67,7 +73,7 @@ const SOLAR_SOLUTIONS = [
       "Alternative Energy Source",
     ],
     icon: Droplets,
-    image: "/images/solutions/solar-water-pump.jpg",
+    image: "/images/projects/proj-03.jpg",
   },
   {
     id: "04",
@@ -82,7 +88,7 @@ const SOLAR_SOLUTIONS = [
       "Community Energy Requirements",
     ],
     icon: Sun,
-    image: "/images/solutions/rural-solar.jpg",
+    image: "/images/projects/proj-04.jpg",
   },
 ] satisfies {
   id: string;
@@ -104,7 +110,7 @@ const INSTALLATION_SERVICES = [
     description:
       "Solar rooftop installation solutions for homes, helping homeowners harness sunlight to generate clean electricity for their everyday energy requirements.",
     icon: House,
-    image: "/images/installation/residential-installation.jpg",
+    image: "/images/projects/proj-01.jpg",
     features: [
       "Residential Rooftop Setup",
       "Solar System Installation",
@@ -117,7 +123,7 @@ const INSTALLATION_SERVICES = [
     description:
       "Solar installation solutions for commercial buildings and industrial facilities, making productive use of available rooftop space for solar energy generation.",
     icon: Building2,
-    image: "/images/installation/industrial-installation.jpg",
+    image: "/images/projects/proj-02.jpg",
     features: [
       "Commercial Rooftop Installation",
       "Industrial Solar Setup",
@@ -130,7 +136,7 @@ const INSTALLATION_SERVICES = [
     description:
       "Installation of solar-powered water pumping systems for agricultural irrigation and other water requirements, using sunlight as an energy source.",
     icon: Droplets,
-    image: "/images/installation/water-pump-installation.jpg",
+    image: "/images/projects/proj-03.jpg",
     features: [
       "Solar Pump Setup",
       "Agricultural Applications",
@@ -143,7 +149,7 @@ const INSTALLATION_SERVICES = [
     description:
       "Solar installation solutions designed around rural energy requirements, supporting access to renewable electricity in communities with limited conventional power access.",
     icon: Sun,
-    image: "/images/installation/rural-installation.jpg",
+    image: "/images/projects/proj-04.jpg",
     features: [
       "Rural Solar Solutions",
       "Clean Energy Access",
@@ -690,47 +696,6 @@ const DIFFERENTIATORS = [
   >;
 }[];
 
-const TEAM_MEMBERS = [
-  {
-    id: "01",
-    name: "Team Member Name",
-    designation: "Founder & Director",
-    description:
-      "Add a short introduction highlighting this team member's role and contribution to Green Volt Energy.",
-    image: "/images/team/team-member-1.jpg",
-    linkedin: "",
-    email: "",
-  },
-  {
-    id: "02",
-    name: "Team Member Name",
-    designation: "Business Development",
-    description:
-      "Add a short introduction highlighting this team member's role and contribution to Green Volt Energy.",
-    image: "/images/team/team-member-2.jpg",
-    linkedin: "",
-    email: "",
-  },
-  {
-    id: "03",
-    name: "Team Member Name",
-    designation: "Technical Consultant",
-    description:
-      "Add a short introduction highlighting this team member's role and contribution to Green Volt Energy.",
-    image: "/images/team/team-member-3.jpg",
-    linkedin: "",
-    email: "",
-  },
-] satisfies {
-  id: string;
-  name: string;
-  designation: string;
-  description: string;
-  image: string;
-  linkedin: string;
-  email: string;
-}[];
-
 const COMMITMENTS = [
   {
     number: "01",
@@ -783,6 +748,148 @@ const COMMITMENTS = [
   >;
 }[];
 
+const PROJECT_FILTERS = [
+  "All Projects",
+  "Residential",
+  "Commercial & Industrial",
+  "Solar Water Pump",
+  "Rural Solar",
+] as const;
+
+const PROJECT_STATISTICS = [
+  {
+    id: "total-projects",
+    value: "00+",
+    label: "Projects Completed",
+    description: "Solar installations across different sectors",
+    icon: BriefcaseBusiness,
+  },
+  {
+    id: "installed-capacity",
+    value: "00+ kW",
+    label: "Installed Solar Capacity",
+    description: "Combined capacity of completed installations",
+    icon: Zap,
+  },
+  {
+    id: "locations",
+    value: "00+",
+    label: "Locations Served",
+    description: "Communities and locations reached through solar",
+    icon: MapPin,
+  },
+  {
+    id: "sectors",
+    value: "04",
+    label: "Solution Categories",
+    description: "Residential, industrial, water pump and rural solar",
+    icon: Building2,
+  },
+];
+
+type ProjectCategory = (typeof PROJECT_FILTERS)[number];
+
+type Project = {
+  id: number;
+  title: string;
+  category: Exclude<ProjectCategory, "All Projects">;
+  location: string;
+  capacity: string;
+  image: string;
+};
+
+const PROJECTS: Project[] = [
+  {
+    id: 1,
+    title: "Residential Rooftop Solar Installation",
+    category: "Residential",
+    location: "Project Location",
+    capacity: "00 kW",
+    image: "/images/projects/proj-01.jpg",
+  },
+  {
+    id: 2,
+    title: "Industrial Rooftop Solar Installation",
+    category: "Commercial & Industrial",
+    location: "Project Location",
+    capacity: "00 kW",
+    image: "/images/projects/proj-02.jpg",
+  },
+  {
+    id: 3,
+    title: "Solar Water Pump Installation",
+    category: "Solar Water Pump",
+    location: "Project Location",
+    capacity: "00 HP",
+    image: "/images/projects/proj-03.jpg",
+  },
+  {
+    id: 4,
+    title: "Residential Solar Power System",
+    category: "Residential",
+    location: "Project Location",
+    capacity: "00 kW",
+    image: "/images/projects/proj-04.jpg",
+  },
+  {
+    id: 5,
+    title: "Rural Solar Energy Installation",
+    category: "Rural Solar",
+    location: "Project Location",
+    capacity: "00 kW",
+    image: "/images/projects/proj-05.jpg",
+  },
+  {
+    id: 6,
+    title: "Commercial Solar Power Project",
+    category: "Commercial & Industrial",
+    location: "Project Location",
+    capacity: "00 kW",
+    image: "/images/projects/proj-06.jpg",
+  },
+];
+
+const PROJECT_HIGHLIGHTS = [
+  {
+    icon: Building2,
+    label: "Residential",
+    description: "Rooftop solar installations",
+  },
+  {
+    icon: BriefcaseBusiness,
+    label: "Commercial & Industrial",
+    description: "Large-scale solar solutions",
+  },
+  {
+    icon: Zap,
+    label: "Solar for Communities",
+    description: "Water pumps and rural energy",
+  },
+];
+
+const CONTACT_DETAILS = [
+  {
+    icon: Phone,
+    label: "Call Us",
+    value: `+91${PLATFORM_PHONE_NO}`,
+    description: "Speak with our team",
+  },
+  {
+    icon: Mail,
+    label: "Email Us",
+    value: `${PLATFORM_EMAIL}`,
+    description: "Send us your enquiry",
+  },
+  {
+    icon: Clock,
+    label: "Business Enquiries",
+    value: "We're Here to Help",
+    description: "Discuss your solar requirements",
+  },
+];
+
+
+
 export {
   //
 
@@ -799,8 +906,14 @@ export {
   RECENT_PROJECTS,
   COMPANY_SOLUTIONS,
   COMMITMENTS,
-  TEAM_MEMBERS,
   DIFFERENTIATORS,
   CORE_VALUES,
   STORY_MILESTONES,
+  PROJECTS,
+  PROJECT_FILTERS,
+  PROJECT_STATISTICS,
+  PROJECT_HIGHLIGHTS,
+  CONTACT_DETAILS,
 };
+
+export type { Project, ProjectCategory };

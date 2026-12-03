@@ -4,23 +4,18 @@ import {
   CORE_VALUES,
   DIFFERENTIATORS,
   STORY_MILESTONES,
-  TEAM_MEMBERS,
 } from "@/data/web-data";
 import { cn } from "@/lib/utils/cn";
 import { Image } from "@unpic/react";
 import {
-  ArrowUpRight,
   Building2,
   Compass,
   Droplets,
   Eye,
   House,
   Leaf,
-  Linkedin,
-  Mail,
   Sun,
   Target,
-  Users,
 } from "lucide-react";
 
 export function AboutUs() {
@@ -30,7 +25,6 @@ export function AboutUs() {
       <OurStorySection />
       <MissionVisionSection />
       <WhyWeAreDifferentSection />
-      <OurTeamSection />
       <OurCommitmentSection />
     </>
   );
@@ -621,135 +615,6 @@ export function WhyWeAreDifferentSection() {
   );
 }
 
-export function OurTeamSection() {
-  return (
-    <section className="relative mx-auto max-w-7xl overflow-hidden px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-12 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <div className="text-primary-500 flex items-center gap-3 text-xs font-bold tracking-[0.2em] uppercase">
-              <span className="bg-primary-500 h-px w-8" />
-              Meet Our Team
-            </div>
-
-            <h2 className="mt-5 text-3xl leading-tight font-black tracking-tight sm:text-4xl lg:text-5xl">
-              The People Behind
-              <span className="text-primary-500"> Green Volt Energy.</span>
-            </h2>
-          </div>
-
-          <div className="max-w-md">
-            <p className="text-foreground/60 text-sm leading-7 sm:text-base">
-              Every vision needs people to bring it to life. Get to know the
-              individuals who contribute to our journey towards a cleaner,
-              solar-powered future.
-            </p>
-          </div>
-        </div>
-
-        {/* Team Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {TEAM_MEMBERS.map((member) => (
-            <article
-              key={member.id}
-              className={cn(
-                "group border-primary-500/10 bg-card relative flex flex-col overflow-hidden border transition-all duration-300",
-                "hover:-translate-y-1 hover:shadow-xl",
-              )}
-            >
-              {/* Member Image */}
-              <div className="bg-muted relative aspect-[4/4.2] overflow-hidden">
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                />
-
-                <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent opacity-70" />
-
-                {/* Member Number */}
-                <span className="absolute top-5 right-5 text-3xl font-black text-white/70">
-                  {member.id}
-                </span>
-
-                {/* Social Links */}
-                <div className="absolute right-5 bottom-5 flex items-center gap-2">
-                  {member.linkedin && (
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${member.name} on LinkedIn`}
-                      className="text-primary-500 hover:bg-primary-500 flex size-10 items-center justify-center bg-white transition-colors duration-300 hover:text-white"
-                    >
-                      <Linkedin className="size-4" />
-                    </a>
-                  )}
-
-                  {member.email && (
-                    <a
-                      href={`mailto:${member.email}`}
-                      aria-label={`Email ${member.name}`}
-                      className="text-primary-500 hover:bg-primary-500 flex size-10 items-center justify-center bg-white transition-colors duration-300 hover:text-white"
-                    >
-                      <Mail className="size-4" />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {/* Member Details */}
-              <div className="flex flex-1 flex-col p-6 sm:p-7">
-                <span className="text-primary-500 text-[10px] font-bold tracking-[0.16em] uppercase">
-                  {member.designation}
-                </span>
-
-                <h3 className="text-foreground group-hover:text-primary-500 mt-3 text-xl font-black tracking-tight transition-colors duration-300">
-                  {member.name}
-                </h3>
-
-                <p className="text-foreground/60 mt-3 text-sm leading-7">
-                  {member.description}
-                </p>
-
-                <div className="border-primary-500/10 mt-7 flex items-center justify-between border-t pt-5">
-                  <span className="text-foreground/40 text-xs font-bold tracking-[0.12em] uppercase">
-                    Green Volt Energy
-                  </span>
-
-                  <ArrowUpRight className="text-primary-500 size-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </div>
-              </div>
-
-              {/* Hover Indicator */}
-              <div className="bg-primary-500 absolute bottom-0 left-0 h-0.5 w-0 transition-all duration-500 group-hover:w-full" />
-            </article>
-          ))}
-        </div>
-
-        {/* Team Footer */}
-        <div className="border-primary-500/10 mt-12 flex items-center gap-4 border-t pt-8">
-          <div className="bg-primary-500/10 text-primary-500 flex size-11 shrink-0 items-center justify-center">
-            <Users className="size-5" />
-          </div>
-
-          <div>
-            <h3 className="text-foreground text-sm font-bold">
-              United By A Vision For Clean Energy
-            </h3>
-
-            <p className="text-foreground/55 mt-1 text-xs leading-6">
-              Working towards a brighter and more sustainable future.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function OurCommitmentSection() {
   return (
     <section className="relative mx-auto max-w-7xl overflow-hidden px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
@@ -786,7 +651,7 @@ export function OurCommitmentSection() {
           <div className="relative lg:col-span-2">
             <div className="bg-muted relative h-full min-h-105 overflow-hidden">
               <img
-                src="/images/about/our-commitment.jpg"
+                src="/images/comitment.jpg"
                 alt="Solar panels under sunlight representing clean energy"
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-105"
