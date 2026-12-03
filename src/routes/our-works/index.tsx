@@ -1,3 +1,5 @@
+import Main from "@/components/main/main";
+import { OurWorks } from "@/components/main/our-works/our-works";
 import { WEB_APP_HOST } from "@/data/const";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -57,5 +59,9 @@ export const Route = createFileRoute("/our-works/")({
 });
 
 function RouteComponent() {
-  return <div>Hello "/our-works/"!</div>;
+  return (
+    <Main>
+      <OurWorks />
+    </Main>
+  );
 }
