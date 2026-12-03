@@ -3,7 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import type { LinkProps } from "@tanstack/react-router";
 import { cn } from "@/lib/utils/cn";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { LogoIcon, LogoText } from "@/ui/logo";
+import { Logo } from "@/ui/logo";
 
 const navigation = [
   {
@@ -11,16 +11,20 @@ const navigation = [
     to: "/",
   },
   {
-    label: "About",
-    to: "/about",
+    label: "About us",
+    to: "/about-us",
+  },
+  {
+    label: "Our works",
+    to: "/our-works",
   },
   {
     label: "Services",
     to: "/services",
   },
   {
-    label: "Contact",
-    to: "/contact",
+    label: "Contact us",
+    to: "/contact-us",
   },
 ] satisfies {
   label: string;
@@ -73,9 +77,8 @@ export default function Navbar() {
             )}
           >
             {/* Logo */}
-            <Link to="/" className={cn(`flex items-center gap-3`)}>
-              <LogoIcon className={cn(`size-16`)} />
-              <LogoText className={cn(`h-12 w-24`)} />
+            <Link to="/" className={cn(`flex items-center shrink-0  gap-3`)}>
+              <Logo className={cn(`[--logo-size:--spacing(16)] inline-block`)} />
             </Link>
 
             {/* Desktop Navigation */}
@@ -90,7 +93,7 @@ export default function Navbar() {
                     className={cn(
                       `relative px-5 py-7 text-[12px] font-bold tracking-[0.18em] uppercase transition-colors duration-300 ${
                         active
-                          ? "text-primary-800"
+                          ? "text-primary-500"
                           : "text-foreground/65 hover:text-foreground"
                       } `,
                     )}
@@ -100,7 +103,7 @@ export default function Navbar() {
                     {active && (
                       <div
                         className={cn(
-                          `bg-primary-800 absolute bottom-0 left-0 h-0.5 w-full`,
+                          `bg-primary-500 absolute bottom-0 left-0 h-0.5 w-full`,
                         )}
                       />
                     )}

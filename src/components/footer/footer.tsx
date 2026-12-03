@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils/cn";
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import type { ComponentProps } from "react";
 import { PLATFORM_EMAIL, PLATFORM_PHONE_NO } from "@/data/const";
-import { LogoIcon, LogoText } from "@/ui/logo";
+import { Logo } from "@/ui/logo";
 
 const navigation = [
   {
@@ -59,18 +59,19 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
                   `text-primary-500 text-xs font-bold tracking-[0.18em] uppercase`,
                 )}
               >
-                Scrap Collection Service
+                Solar Energy Solutions
               </p>
 
               <h2
                 className={cn(`mt-3 max-w-2xl text-3xl font-black sm:text-5xl`)}
               >
-                Ready To Turn Scrap Into Value?
+                Ready To Make The Switch To Solar?
               </h2>
 
               <p className={cn(`text-foreground/60 mt-4 max-w-xl text-sm`)}>
-                Schedule a pickup and let Shaid Enterprise handle the
-                collection, sorting and recycling responsibly.
+                Power your home or business with clean, reliable solar energy.
+                Get in touch with Green Volt Energy for expert guidance and
+                professional solar installation.
               </p>
             </div>
 
@@ -80,7 +81,7 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
                 `group bg-secondary-500 text-secondary-50 inline-flex items-center justify-center gap-3 px-7 py-4 text-sm font-black tracking-[0.15em] uppercase transition-all duration-300 hover:-translate-y-0.5`,
               )}
             >
-              Schedule Pickup
+              Get A Free Quote
               <ArrowRight
                 className={cn(
                   `h-4 w-4 transition-transform duration-300 group-hover:translate-x-1`,
@@ -99,8 +100,7 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
           {/* Brand */}
           <div>
             <Link to="/" className={cn(`flex items-center gap-3`)}>
-              <LogoIcon className={cn(`size-16`)} />
-              <LogoText className={cn(`h-12 w-24`)} />
+              <Logo className={cn(`[--logo-size:--spacing(16)]`)} />
             </Link>
 
             <p
@@ -197,7 +197,7 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
         >
           <div>
             <p className={cn(`text-foreground/50 text-sm`)}>
-              © {new Date().getFullYear()} Shaid Enterprise. All rights
+              © {new Date().getFullYear()} Green Volt Energy. All rights
               reserved.
             </p>
           </div>

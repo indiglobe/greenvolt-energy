@@ -9,6 +9,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import Header from "@/components/header/header";
 import { Footer } from "@/components/footer/footer";
 import { NotFound } from "@/components/main/not-found";
+import { ThemeProvider } from "@/integrations/theme/theme-provider";
 
 interface MyRouterContext {
   queryClient: QueryClient;
@@ -55,14 +56,16 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
-        <Header />
-        {children}
-        <Footer />
+        <ThemeProvider>
+          <Header />
+          {children}
+          <Footer />
+        </ThemeProvider>
         <DevTool />
         <Scripts />
       </body>

@@ -1,16 +1,18 @@
 import { Home } from "@/components/main/home/home";
 import Main from "@/components/main/main";
+import { WEB_APP_HOST } from "@/data/const";
+import { cn } from "@/lib/utils/cn";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,
 
   head: () => {
-    const title = "Ubique — Doctors, Orders & Field Force, One Platform";
+    const title = "Green Volt Energy — Solar Solutions for a Brighter Future";
     const description =
-      "Ubique is an all-in-one platform that connects doctors, streamlines orders, and empowers field forces to manage healthcare operations efficiently from one place.";
+      "Green Volt Energy provides reliable solar panel installations for homes, businesses and industries, powering a cleaner, greener future.";
 
-    const url = `/`;
+    const url = `${WEB_APP_HOST}`;
 
     return {
       meta: [
@@ -50,7 +52,7 @@ export const Route = createFileRoute("/")({
 
 function RouteComponent() {
   return (
-    <Main>
+    <Main className={cn(``)}>
       <Home />
     </Main>
   );
